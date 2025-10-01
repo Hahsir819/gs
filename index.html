@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Geometric Sequences</title>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --green: #2ecc71;
+      --red: #e74c3c;
+      --light-bg: #f8f9fa;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--light-bg);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: #333;
+    }
+
+    .container {
+      background: white;
+      width: 90%;
+      max-width: 900px;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    h1, h2 {
+      text-align: center;
+      color: var(--red);
+    }
+
+    .slide {
+      display: none;
+      opacity: 0;
+      transform: translateY(15px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .slide.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+      position: sticky;
+      bottom: 0;
+      background: var(--light-bg);
+      padding: 10px;
+    }
+
+    button {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      background: var(--green);
+      color: white;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: var(--red);
+    }
+
+    .progress {
+      text-align: center;
+      margin-top: 10px;
+      font-weight: bold;
+      color: var(--green);
+    }
+
+    .quiz input {
+      padding: 8px;
+      margin-top: 10px;
+      border: 2px solid var(--green);
+      border-radius: 6px;
+      width: 100%;
+      max-width: 250px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Geometric Sequences</h1>
+    
+    <!-- Slide 1 -->
+    <div class="slide active" id="slide1">
+      <h2>What are Geometric Sequences?</h2>
+      <p>A <b>geometric sequence</b> is a sequence where each term is found by multiplying the previous term by a fixed number called the <b>common ratio</b>.</p>
+      <p>Example: \( 2, 6, 18, 54, \dots \) (Here, ratio \( r = 3 \)).</p>
+    </div>
+    
+    <!-- Slide 2 -->
+    <div class="slide" id="slide2">
+      <h2>How to Identify a Geometric Sequence?</h2>
+      <ol>
+        <li>Check that each term is obtained by multiplying the previous term by the same constant.</li>
+        <li>This constant is the <b>common ratio</b>, \(r\).</li>
+        <li>Example: \( 5, 10, 20, 40, \dots \).  
+          Ratio: \( \frac{10}{5} = \frac{20}{10} = 2 \).  
+          So \( r = 2 \).</li>
+      </ol>
+    </div>
+    
+    <!-- Slide 3 -->
+    <div class="slide" id="slide3">
+      <h2>The nth Term Formula</h2>
+      <p>The nth term of a geometric sequence is:</p>
+      <p class="formula">\( T_n = a \cdot r^{\,n-1} \)</p>
+      <ul>
+        <li>\(a\) = the first term</li>
+        <li>\(r\) = common ratio</li>
+        <li>\(n\) = position of the term</li>
+      </ul>
+      <p><b>Example:</b> Sequence \(3, 6, 12, 24, \dots\)</p>
+      <p>- \(a = 3\), \(r = 2\)</p>
+      <p>- Formula: \(T_n = 3 \cdot 2^{n-1}\)</p>
+    </div>
+    
+    <!-- Slide 4 (Quiz) -->
+    <div class="slide" id="slide4">
+      <h2>Practice Quiz</h2>
+      <p id="question"></p>
+      <div class="quiz">
+        <input type="text" id="answer" placeholder="e.g. 2*3^(n-1)">
+        <button onclick="checkAnswer()">Submit</button>
+        <p id="feedback"></p>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav">
+      <button onclick="prevSlide()">Previous</button>
+      <button onclick="nextSlide()">Next</button>
+    </div>
+    <div class="progress" id="progress">Slide 1 of 4</div>
+  </div>
+
+  <script>
+    let currentSlide = 1;
+    const totalSlides = 4;
+
+    function showSlide(n) {
+      const slides = document.querySelectorAll(".slide");
+      slides.forEach((slide, i) => {
+        slide.classList.remove("active");
+        if (i === n - 1) slide.classList.add("active");
+      });
+      document.getElementById("progress").innerText = `Slide ${n} of ${totalSlides}`;
+      if (n === 4) newQuestion();
+      MathJax.typeset();
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) {
+        currentSlide++;
+        showSlide(currentSlide);
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) {
+        currentSlide--;
+        showSlide(currentSlide);
+      }
+    }
+
+    // Quiz system
+    const questions = [
+      { seq: [2, 6, 18, 54], nth: "2*3^(n-1)" },
+      { seq: [3, 12, 48, 192], nth: "3*4^(n-1)" },
+      { seq: [5, 10, 20, 40], nth: "5*2^(n-1)" },
+      { seq: [81, 27, 9, 3], nth: "81*(1/3)^(n-1)" }
+    ];
+    let lastIndex = -1;
+    let currentQ;
+
+    function newQuestion() {
+      let index;
+      do {
+        index = Math.floor(Math.random() * questions.length);
+      } while (index === lastIndex);
+      lastIndex = index;
+      currentQ = questions[index];
+      document.getElementById("question").innerText =
+        `Find the nth term of: ${currentQ.seq.join(", ")} ...`;
+      document.getElementById("answer").value = "";
+      document.getElementById("feedback").innerText = "";
+    }
+
+    function checkAnswer() {
+      const ans = document.getElementById("answer").value.replace(/\s+/g,'');
+      if (ans === currentQ.nth) {
+        document.getElementById("feedback").innerText = "✅ Correct!";
+        document.getElementById("feedback").style.color = "green";
+      } else {
+        document.getElementById("feedback").innerText = "❌ Try again!";
+        document.getElementById("feedback").style.color = "red";
+      }
+    }
+  </script>
+</body>
+</html>
